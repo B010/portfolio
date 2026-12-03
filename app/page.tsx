@@ -17,6 +17,7 @@ type Projeto = {
 const projetos: Projeto[] = [
   {
     nome: 'Riff Rush',
+    demo: 'https://riffrush.com.br',
     imagem: '/projetos/riffrush.png',
     descricao: 'Jogo de ritmo para desktop com multijogador local e online para até 4 pessoas, em que o celular vira controle.',
     tags: ['Tauri 2', 'React 19', 'TypeScript', 'Rust', 'WASM'],
@@ -31,6 +32,7 @@ const projetos: Projeto[] = [
   },
   {
     nome: 'Assistent',
+    demo: 'https://d13r9t5jtn8u15.cloudfront.net/',
     descricao: 'Assistente de desktop no estilo dos clássicos do Windows: um personagem animado que conversa por LLM e, com sua permissão, executa comandos, lê arquivos e busca na web.',
     tags: ['Node.js', 'LLM', 'Desktop'],
   },
@@ -41,6 +43,7 @@ const projetos: Projeto[] = [
   },
   {
     nome: 'Freedom',
+    demo: 'https://controlefinanceiro-a280c-hub.web.app/',
     imagem: '/projetos/freedom.png',
     descricao: 'Hub de SaaS gratuitos com login único (Google): monorepo com um backend .NET modular servindo vários apps.',
     tags: ['.NET', 'Firebase', 'Docker', 'Monorepo'],
