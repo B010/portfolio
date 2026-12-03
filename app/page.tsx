@@ -5,6 +5,82 @@ import { motion } from 'framer-motion';
 import Image from 'next/image';
 import { useEffect, useRef } from 'react';
 
+type Projeto = {
+  nome: string;
+  descricao: string;
+  tags: string[];
+  imagem?: string;
+  github?: string;
+  demo?: string;
+};
+
+const projetos: Projeto[] = [
+  {
+    nome: 'Riff Rush',
+    imagem: '/projetos/riffrush.png',
+    descricao: 'Jogo de ritmo para desktop com multijogador local e online para até 4 pessoas, em que o celular vira controle.',
+    tags: ['Tauri 2', 'React 19', 'TypeScript', 'Rust', 'WASM'],
+  },
+  {
+    nome: 'Aluga',
+    imagem: '/projetos/aluga.png',
+    descricao: 'Mapa de aluguéis pintado pelo preço para descobrir quais regiões cabem no bolso, com coleta e análise de anúncios.',
+    tags: ['Python', 'SQLite', 'Mapas', 'Web scraping'],
+    github: 'https://github.com/B010/aluga',
+    demo: 'https://b010.github.io/aluga/',
+  },
+  {
+    nome: 'Assistent',
+    descricao: 'Assistente de desktop no estilo dos clássicos do Windows: um personagem animado que conversa por LLM e, com sua permissão, executa comandos, lê arquivos e busca na web.',
+    tags: ['Node.js', 'LLM', 'Desktop'],
+  },
+  {
+    nome: 'SmartSale PDV',
+    descricao: 'PDV em nuvem, multi-tenant e offline-first para varejo e franquias: a venda não para quando a internet cai.',
+    tags: ['React', 'TypeScript', '.NET 10', 'SQL Server', 'PWA'],
+  },
+  {
+    nome: 'Freedom',
+    imagem: '/projetos/freedom.png',
+    descricao: 'Hub de SaaS gratuitos com login único (Google): monorepo com um backend .NET modular servindo vários apps.',
+    tags: ['.NET', 'Firebase', 'Docker', 'Monorepo'],
+  },
+  {
+    nome: 'A Lot of Damage',
+    imagem: '/projetos/a-lot-of-damage.jpg',
+    descricao: 'Jogo em Unity com arquitetura modular: combate, rede, mundo, UI e testes automatizados.',
+    tags: ['Unity', 'C#', 'Multiplayer'],
+  },
+  {
+    nome: 'Restos do Mar',
+    descricao: 'Jogo 2D de sobrevivência, gestão e automação: náufragos numa ilha que mais tarde constroem robôs com sucata. Simulação em C# puro testada com xUnit.',
+    tags: ['Godot 4', 'C#', 'xUnit'],
+  },
+  {
+    nome: 'Controle Financeiro',
+    descricao: 'App de controle financeiro para casais, em HTML puro sem build e com login Google e dados no Firestore.',
+    tags: ['JavaScript', 'Firebase'],
+  },
+  {
+    nome: 'Scratcher',
+    imagem: '/projetos/scratcher.png',
+    descricao: 'Agregador pessoal de blogs técnicos: lê feeds RSS/Atom, guarda o histórico e gera uma página estática com busca e filtros.',
+    tags: ['Python', 'RSS'],
+  },
+  {
+    nome: 'Apex Análise',
+    descricao: 'Interface local para analisar as últimas partidas de Apex Legends usando a API da Tracker Network.',
+    tags: ['Node.js', 'API REST'],
+  },
+  {
+    nome: 'Mapa Indoors',
+    imagem: '/projeto1.png',
+    descricao: 'Mapas internos (indoors) para navegação e localização em ambientes fechados, usando plantas baixas.',
+    tags: ['JavaScript', 'Leaflet'],
+    github: 'https://github.com/B010/MapaHtml',
+  },
+];
+
 function VideoBackground() {
   return (
     <video
@@ -227,25 +303,6 @@ Quando não me encontro trabalhando, gosto de passar o tempo livre com amigos, i
             </div>
           </section>
           
-          {/* Projetos */}
-          <section id="projetos" className="text-center">
-            <h2 className="text-4xl font-bold">Projetos</h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-10">
-              {/* Novo Projeto - Mapa Indoors */}
-              <motion.div 
-                className="bg-gray-800 p-4 rounded-lg shadow-lg"
-                whileHover={{ scale: 1.05 }}
-              >
-                <Image src="/projeto1.png" alt="Mapa Indoors" width={500} height={300} className="rounded" />
-                <h3 className="text-2xl font-bold mt-4">Mapa Indoors</h3>
-                <p className="text-gray-400">
-                  Projeto de mapas internos (indoors) para navegação e localização em ambientes fechados. 
-                  <br />
-                  <a href="https://github.com/B010/MapaHtml" target="_blank" className="text-blue-400 underline">Ver no GitHub</a>
-                </p>
-              </motion.div>
-            </div>
-          </section>
         </div>
 
         {/* Coluna Direita - 30% */}
@@ -273,6 +330,39 @@ Quando não me encontro trabalhando, gosto de passar o tempo livre com amigos, i
           </section>
         </div>
       </div>
+      {/* Projetos */}
+      <section id="projetos" className="text-center px-6 md:px-10 pb-20 max-w-7xl mx-auto">
+        <h2 className="text-4xl font-bold">Projetos</h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-10">
+          {projetos.map((p) => (
+            <motion.div
+              key={p.nome}
+              className="bg-gray-800 p-4 rounded-lg shadow-lg flex flex-col"
+              whileHover={{ scale: 1.03 }}
+            >
+              {p.imagem ? (
+                <Image src={p.imagem} alt={p.nome} width={640} height={360} className="rounded w-full h-48 object-cover object-top" />
+              ) : (
+                <div className="rounded h-48 flex flex-col items-center justify-center bg-gradient-to-br from-slate-800 via-gray-900 to-black border border-gray-700">
+                  <span className="text-3xl font-extrabold tracking-tight">{p.nome}</span>
+                  <span className="text-xs text-gray-400 mt-2 font-mono">{p.tags.slice(0, 3).join(' · ')}</span>
+                </div>
+              )}
+              <h3 className="text-2xl font-bold mt-4">{p.nome}</h3>
+              <p className="text-gray-400 mt-2 flex-1">{p.descricao}</p>
+              <div className="flex flex-wrap justify-center gap-2 mt-3">
+                {p.tags.map((t) => (
+                  <span key={t} className="text-xs bg-gray-700 text-gray-200 px-2 py-1 rounded">{t}</span>
+                ))}
+              </div>
+              <div className="flex justify-center gap-4 mt-3">
+                {p.demo && <a href={p.demo} target="_blank" className="text-blue-400 underline">Ver online</a>}
+                {p.github && <a href={p.github} target="_blank" className="text-blue-400 underline">Ver no GitHub</a>}
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </section>
       {/* Contato */}
       <section id="contato" className="py-32 text-center bg-gray-800" >
         <h2 className="text-4xl font-bold">Entre em Contato</h2>
